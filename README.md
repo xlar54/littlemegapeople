@@ -38,13 +38,17 @@ AM/PM, then RETURN. He arrives through the front door with his dog.
 
 **Talk to him** by typing and pressing RETURN. Say *please* — he is far more
 willing when you are polite, and in a good mood. Things to ask: *play the
-piano, watch TV, read a book, eat, drink, dance, put on a record, exercise,
-take a bath, brush your teeth, write a letter, play cards / poker, feed the dog,
-pet the dog, play ball / fetch, walk the dog, light a fire, use the phone, play
-solitaire, change clothes, go to bed, go out, invite Joey* (or *call a friend*),
-and with Joey over, *play ping pong*. *Stop* makes him stop whatever he's doing
-(*stop the record*, *stop vacuuming* for those). You can also just say *hello*,
-*how are you* or *thank you*.
+piano, watch TV, turn off the TV, read a book, read the paper, have a snack,
+cook dinner, drink, wash the dishes, dance, put on a record, exercise, take a
+bath, wash your hands, use the toilet, brush your teeth, write a letter, play
+cards / poker, play a video game, play solitaire, look through the files,
+vacuum, relax, come and talk, knock, feed the dog, pet the dog, play ball /
+fetch, walk the dog, whistle for the dog, light a fire, call someone, change
+clothes, go to bed, go out, invite Joey* (or *call a friend*), and with Joey
+over, *play ping pong*. Asked in the middle of the dog's walk, he takes the
+lead off and does it (unless they're out of the door). *Stop* makes him stop
+whatever he's doing (*stop the record*, *stop vacuuming* for those). You can
+also just say *hello*, *how are you* or *thank you*.
 
 | Key      | Effect                                              |
 |----------|-----------------------------------------------------|

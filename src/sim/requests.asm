@@ -79,7 +79,13 @@ l_ra_act:
         ldx #<l_say_out
         ldy #>l_say_out
         jmp ui_note
-+       ; too ill for it? he comes and tells you how he feels instead
++       jsr walk_outside        ; out of the front door with the dog
+        bcc l_ra_free
+        ldx #<l_say_out
+        ldy #>l_say_out
+        jmp ui_note
+l_ra_free:
+        ; too ill for it? he comes and tells you how he feels instead
         lda l_ra_req
         jsr sick_banned
         bcc +
@@ -157,12 +163,8 @@ stop_doing:
 l_sd_vac:
         jsr vac_stop
         bcs l_ra_stopped
-        lda walk_stage          ; (out with the dog: not in the middle of it)
-        beq +
-        ldx #<say_stopwalk
-        ldy #>say_stopwalk
-        jmp ui_say
-+       lda p_state             ; doing nothing much anyway?
+        jsr lead_drop           ; (walking the dog: that's off, the lead too)
+        lda p_state             ; doing nothing much anyway?
         cmp #PS_ACT
         beq +
         lda p_goal              ; (on his way to something)
@@ -184,7 +186,6 @@ l_sd_nothing:
         .section ftext
 say_stopok:     .null "OK, I'll stop."
 say_stopnone:   .null "I'm not doing anything!"
-say_stopwalk:   .null "Not now, we're out for a walk!"
         .send ftext
 l_ra_fetch:
         lda l_ra_req            ; ping pong: only with his friend here
@@ -215,15 +216,26 @@ say_nopong:     .null "I need someone to play with!"
         jsr fr_can_invite
         bcs +
         jmp ui_say
-+       ; late at night (past his bedtime, before his getting-up time) or worn
++       lda l_ra_req            ; already on it, or nothing to do it with?
+        jsr req_check
+        bcc l_ra_can
+        jmp ui_say
+l_ra_can:
+        ; late at night (past his bedtime, before his getting-up time) or worn
         ; out, he'll often be too tired -- though never too tired for bed,
-        ; a bite or a drink
+        ; a bite or a drink, a sit down or a chat
         lda l_ra_req
         cmp #A_SLEEP
         beq l_ra_awake
         cmp #A_FRIDGE
         beq l_ra_awake
         cmp #A_DRINK
+        beq l_ra_awake
+        cmp #A_RELAX
+        beq l_ra_awake
+        cmp #A_CHAT
+        beq l_ra_awake
+        cmp #A_TVOFF
         beq l_ra_awake
         lda energy
         cmp #15
@@ -298,8 +310,91 @@ l_ra_yes:
         tay
         plx
         jsr ui_say
+        jsr lead_drop           ; (the dog's walk off: the lead comes off)
         lda l_ra_req
+        jsr req_first
         jmp request_pending
+
+; A = the request: C = 1 (X/Y = what he says) if it can't be done now.
+req_check:
+        cmp #REQ_COOK
+        bne l_rc_vac
+        ldx #<say_hungry        ; (nothing in the cupboard)
+        ldy #>say_hungry
+        lda food
+        beq l_rc_no
+        ldx #<say_cooking
+        ldy #>say_cooking
+        lda cook_stage
+        bne l_rc_no
+        clc
+        rts
+l_rc_vac:
+        cmp #REQ_VACUUM
+        bne l_rc_tv
+        ldx #<say_vacing
+        ldy #>say_vacing
+        lda vac_stage
+        ora vac_parked
+        bne l_rc_no
+        clc
+        rts
+l_rc_tv:
+        cmp #REQ_TVOFF
+        bne l_rc_bowl
+        ldx #<say_tvnot
+        ldy #>say_tvnot
+        lda tv_on
+        beq l_rc_no
+        clc
+        rts
+l_rc_bowl:
+        cmp #REQ_FEEDDOG
+        bne l_rc_ok
+        ldx #<say_bowlfull
+        ldy #>say_bowlfull
+        lda bowl_full
+        bne l_rc_no
+l_rc_ok:
+        clc
+        rts
+l_rc_no:
+        sec
+        rts
+        .section ftext
+say_cooking:    .null "I've already got something on!"
+say_vacing:     .null "I'm already vacuuming!"
+say_tvnot:      .null "The TV isn't on!"
+say_bowlfull:   .null "The dog's bowl is full already!"
+        .send ftext
+
+; A = the request: A = its first step, as when he does it himself -- a glass
+; for a drink, a can from the cupboard for the dog, a meal from the top.
+req_first:
+        cmp #REQ_DRINK
+        bne l_rf_dog
+        ldx held
+        cpx #HELD_CUP
+        beq l_rf_out
+        cpx #HELD_CUPFULL
+        beq l_rf_out
+        lda #A_GETCUP
+        rts
+l_rf_dog:
+        cmp #REQ_FEEDDOG
+        bne l_rf_cook
+        ldx held
+        cpx #HELD_CAN
+        beq l_rf_out
+        lda #A_DOGFOOD
+        rts
+l_rf_cook:
+        cmp #REQ_COOK
+        bne l_rf_out
+        ldx #1
+        stx cook_stage
+l_rf_out:
+        rts
 
 l_ra_req:   .byte 0
 l_ra_score: .byte 0

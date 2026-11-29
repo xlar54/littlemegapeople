@@ -440,46 +440,71 @@ keyword_table:
         #KW "hi", REQ_HELLO
         #KW "hey", REQ_HELLO
         #KW "how are", REQ_HOWAREYOU
-        #KW "ping pong", REQ_PINGPONG  ; (before "joey": "ping pong with Joey")
+        #KW "ping pong", REQ_PINGPONG     ; (before "joey": "ping pong with Joey")
         #KW "pingpong", REQ_PINGPONG
         #KW "table tennis", REQ_PINGPONG
-        #KW "invite", REQ_INVITE       ; (after the greetings, before "phone": "invite Joey",
-        #KW "joey", REQ_INVITE         ;  "call Joey", "ask a friend over",
-        #KW "friend", REQ_INVITE       ;  "have some company")
+        #KW "invite", REQ_INVITE          ; (after the greetings, before "phone" and "call": "invite Joey",
+        #KW "joey", REQ_INVITE            ;  "call Joey", "ask a friend over",
+        #KW "friend", REQ_INVITE          ;  "have some company")
         #KW "company", REQ_INVITE
-        #KW "fetch", REQ_FETCH         ; (before "pet", "dog", "play")
+        #KW "call the dog", REQ_WHISTLE   ; (before "call" and "dog")
+        #KW "call your dog", REQ_WHISTLE
+        #KW "whistle", REQ_WHISTLE
+        #KW "fetch", REQ_FETCH            ; (before "pet", "dog", "play")
         #KW "play ball", REQ_FETCH
         #KW "throw ball", REQ_FETCH
         #KW "throw the ball", REQ_FETCH
         #KW "ball", REQ_FETCH
         #KW "play with the dog", REQ_FETCH
+        #KW "dog food", REQ_FEEDDOG
         #KW "feed", REQ_FEEDDOG
         #KW "pet", REQ_PETDOG
+        #KW "pat", REQ_PETDOG
         #KW "piano", REQ_PIANO
         #KW "walk the dog", REQ_DOGWALK   ; (before "walk" and "dog")
         #KW "walk dog", REQ_DOGWALK
         #KW "dog for a walk", REQ_DOGWALK
         #KW "walkies", REQ_DOGWALK
-        #KW "stop vacuuming", REQ_VACSTOP   ; (before "stop")
+        #KW "stop vacuuming", REQ_VACSTOP ; (before "stop" and "vacuum")
         #KW "stop the vacuum", REQ_VACSTOP
         #KW "stop vacuum", REQ_VACSTOP
-        #KW "stop the record", REQ_RECSTOP  ; (before "stop" and "record")
+        #KW "stop the record", REQ_RECSTOP ; (before "stop" and "record")
         #KW "stop the music", REQ_RECSTOP
         #KW "stop record", REQ_RECSTOP
         #KW "stop music", REQ_RECSTOP
-        #KW "stop", REQ_STOP        ; (whatever he's doing)
+        #KW "stop", REQ_STOP              ; (whatever he's doing)
+        #KW "vacuum", REQ_VACUUM
+        #KW "vacuuming", REQ_VACUUM
+        #KW "hoover", REQ_VACUUM
         #KW "record", REQ_RECORD
         #KW "records", REQ_RECORD
         #KW "stereo", REQ_RECORD
         #KW "music", REQ_RECORD
+        #KW "radio", REQ_RECORD
+        #KW "song", REQ_PIANO
         #KW "dance", REQ_DANCE
         #KW "dancing", REQ_DANCE
+        #KW "tv off", REQ_TVOFF           ; (before "tv")
+        #KW "television off", REQ_TVOFF
+        #KW "turn off the tv", REQ_TVOFF
+        #KW "turn off tv", REQ_TVOFF
+        #KW "switch off the tv", REQ_TVOFF
+        #KW "switch off tv", REQ_TVOFF
+        #KW "turn off the television", REQ_TVOFF
         #KW "tv", REQ_TV
         #KW "television", REQ_TV
+        #KW "newspaper", REQ_PAPER        ; (before "letter": "read the paper")
+        #KW "paper", REQ_PAPER
+        #KW "news", REQ_PAPER
         #KW "letter", REQ_LETTER
         #KW "write", REQ_LETTER
+        #KW "type", REQ_LETTER
         #KW "typewriter", REQ_LETTER
         #KW "solitaire", REQ_POOL
+        #KW "video game", REQ_COMPUTER    ; (before "game")
+        #KW "video games", REQ_COMPUTER
+        #KW "videogame", REQ_COMPUTER
+        #KW "arcade", REQ_COMPUTER
         #KW "card", REQ_CARDS
         #KW "cards", REQ_CARDS
         #KW "poker", REQ_CARDS
@@ -494,35 +519,75 @@ keyword_table:
         #KW "books", REQ_READ
         #KW "teeth", REQ_BRUSH
         #KW "brush", REQ_BRUSH
+        #KW "dishes", REQ_DISHES          ; (before "wash")
+        #KW "wash up", REQ_DISHES
+        #KW "washing up", REQ_DISHES
+        #KW "clean", REQ_VACUUM
+        #KW "cleaning", REQ_VACUUM
+        #KW "tidy", REQ_VACUUM
         #KW "toilet", REQ_WC
         #KW "bathroom", REQ_WC
+        #KW "pee", REQ_WC
+        #KW "loo", REQ_WC
+        #KW "potty", REQ_WC
+        #KW "restroom", REQ_WC
+        #KW "hands", REQ_WASHHANDS
         #KW "bath", REQ_BATH
+        #KW "bathe", REQ_BATH
         #KW "shower", REQ_BATH
         #KW "wash", REQ_BATH
         #KW "drink", REQ_DRINK
         #KW "water", REQ_DRINK
         #KW "thirsty", REQ_DRINK
+        #KW "cook", REQ_COOK              ; (before "eat": "cook something to eat")
+        #KW "cooking", REQ_COOK
+        #KW "meal", REQ_COOK
+        #KW "breakfast", REQ_COOK
+        #KW "lunch", REQ_COOK
+        #KW "dinner", REQ_COOK
+        #KW "supper", REQ_COOK
+        #KW "snack", REQ_EAT
         #KW "eat", REQ_EAT
         #KW "food", REQ_EAT
         #KW "hungry", REQ_EAT
-        #KW "lunch", REQ_EAT
-        #KW "dinner", REQ_EAT
-        #KW "breakfast", REQ_EAT
         #KW "sleep", REQ_SLEEP
         #KW "bed", REQ_SLEEP
         #KW "nap", REQ_SLEEP
+        #KW "lie down", REQ_SLEEP
         #KW "exercise", REQ_EXERCISE
+        #KW "exercises", REQ_EXERCISE
+        #KW "work out", REQ_EXERCISE
+        #KW "workout", REQ_EXERCISE
         #KW "jump", REQ_EXERCISE
+        #KW "jumping", REQ_EXERCISE
         #KW "fire", REQ_FIRE
         #KW "fireplace", REQ_FIRE
         #KW "phone", REQ_PHONE
+        #KW "telephone", REQ_PHONE
+        #KW "call", REQ_PHONE
+        #KW "ring", REQ_PHONE
         #KW "clothes", REQ_CHANGE
         #KW "dress", REQ_CHANGE
         #KW "dressed", REQ_CHANGE
         #KW "change", REQ_CHANGE
+        #KW "pajamas", REQ_CHANGE
+        #KW "pyjamas", REQ_CHANGE
+        #KW "outfit", REQ_CHANGE
+        #KW "relax", REQ_RELAX            ; (before "out": "chill out")
+        #KW "rest", REQ_RELAX
+        #KW "sit down", REQ_RELAX
+        #KW "sit", REQ_RELAX
+        #KW "armchair", REQ_RELAX
+        #KW "chill", REQ_RELAX
+        #KW "knock", REQ_KNOCK
+        #KW "talk", REQ_CHAT
+        #KW "chat", REQ_CHAT
+        #KW "come here", REQ_CHAT
         #KW "out", REQ_GOOUT
         #KW "outside", REQ_GOOUT
         #KW "walk", REQ_GOOUT
+        #KW "leave", REQ_GOOUT
+        #KW "shopping", REQ_GOOUT
         #KW "file", REQ_FILES
         #KW "files", REQ_FILES
         #KW "filing", REQ_FILES

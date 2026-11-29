@@ -151,6 +151,37 @@ en_unleash:
         #SAY l_say_walkies
 +       rts
 
+; Asked to do something else mid-walk: the walk's off, the lead comes off and
+; the dog's free.
+lead_drop:
+        lda walk_stage
+        ora dog_lead
+        beq l_ld_out
+        lda #0
+        sta walk_stage
+        sta dog_lead
+        sta dog_hold
+        sta act_masked+1
+        lda #2                  ; a rest, then off it goes
+        sta dog_state
+        lda #120
+        sta dog_timer
+l_ld_out:
+        rts
+; C = 1 while he's out of the front door with the dog
+walk_outside:
+        lda p_state
+        cmp #PS_ACT
+        bne l_wos_no
+        lda p_act
+        cmp #A_WALKOUT
+        bne l_wos_no
+        sec
+        rts
+l_wos_no:
+        clc
+        rts
+
 ; 2: out of the front door with the dog: the door opens, they step forward,
 ; the dog goes out behind the door, then him, and it clicks shut. Half a
 ; minute later the door opens, they come back in, it clicks shut again.
