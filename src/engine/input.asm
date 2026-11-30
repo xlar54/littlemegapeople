@@ -345,14 +345,17 @@ parse_command:
         lda #>keyword_table
         sta l_pc_tab+1
 l_pc_next:
-        ldy #0
-        lda (l_pc_tab),y
+        ldy #1                  ; (the end: a zero word -- a keyword can
+        lda (l_pc_tab),y        ;  start on a page, $xx00)
+        dey
+        ora (l_pc_tab),y
         bne +
         ; nothing matched
         ldx #<say_huh
         ldy #>say_huh
         jmp ui_say
-+       sta ZPTR2
++       lda (l_pc_tab),y
+        sta ZPTR2
         iny
         lda (l_pc_tab),y
         sta ZPTR2+1
